@@ -119,3 +119,61 @@ Replace starter page with neighborhood platform app shell
 
 ### Commit 3
 Add AI collaboration documentation and verification notes
+
+## Lab 6 - Adversarial Sponsor Selection Review
+
+### ChatGPT Prompt
+
+Act as an adversarial tester for this contextual sponsor-selection function. Generate boundary cases involving dates, ZIP codes, empty data, ties, unapproved records, and unsafe URLs. Do not propose user profiling.
+
+### Useful Output
+
+- Tie-breaking tests involving identical sponsor priorities.
+- ZIP code validation edge cases.
+- Expired campaign date scenarios.
+- Empty sponsor list scenarios.
+- Unsafe redirect destination tests.
+- Telemetry privacy checks verifying that IP addresses are not stored.
+
+### Output Rejected
+
+- Any recommendation requiring user profiling.
+- Any recommendation using demographic or sensitive personal information.
+- Recommendations requiring individualized housing targeting.
+
+### Verification
+
+The following cases were incorporated into testing:
+
+- Exact ZIP match
+- Inactive sponsor
+- No eligible sponsor
+- Priority-based tie conditions
+- Unsafe redirect destination handling
+
+## Gemini Adversarial Review
+
+### Prompt
+
+Act as an adversarial tester for this contextual sponsor-selection function. Generate boundary cases involving dates, ZIP codes, empty data, ties, unapproved records, and unsafe URLs. Do not propose user profiling.
+
+### Useful Output
+
+- Placement mismatch testing.
+- Null and malformed sponsor fields.
+- Leading-zero ZIP code validation.
+- Date boundary checks.
+- Approval revocation scenarios.
+- Telemetry spoofing and privacy tests.
+
+### Output Rejected
+
+- Suggestions involving user profiling.
+- Suggestions based on demographic targeting.
+- Recommendations requiring collection of personal user information.
+
+### Verification
+
+Accepted recommendations were incorporated into sponsor selection tests and safe redirect validation.
+
+Rejected recommendations conflicted with the lab requirement to avoid profiling and sensitive targeting.
